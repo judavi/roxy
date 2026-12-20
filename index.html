@@ -145,6 +145,14 @@
     transform-origin: bottom center;
   }
 
+  /* HOME BACKDROP — same treatment as the content panels */
+  .home-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    backdrop-filter: blur(20px);
+  }
+
   /* SPRAY PAINT SPLATTER EFFECTS */
   .splatter {
     position: absolute;
@@ -883,6 +891,7 @@
     <div class="grid-floor"></div>
     <div class="ground"></div>
   </div>
+  <div class="home-backdrop"></div>
 
   <div class="splatter splatter-1"></div>
   <div class="splatter splatter-2"></div>
