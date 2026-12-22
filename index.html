@@ -1078,43 +1078,39 @@
   .panel::before {
     content: '';
     position: absolute;
-    left: -25%;
-    right: -25%;
-    top: 100%;
-    height: 240%;
-    background:
-      radial-gradient(ellipse 30% 18% at 20% 10%, rgba(150,150,150,0.30) 0%, rgba(110,110,110,0.14) 45%, transparent 72%),
-      radial-gradient(ellipse 26% 16% at 65% 24%, rgba(130,130,130,0.26) 0%, rgba(90,90,90,0.12) 45%, transparent 72%),
-      radial-gradient(ellipse 34% 20% at 35% 42%, rgba(160,160,160,0.24) 0%, transparent 74%),
-      radial-gradient(ellipse 28% 16% at 80% 58%, rgba(120,120,120,0.24) 0%, transparent 72%),
-      radial-gradient(ellipse 32% 18% at 15% 72%, rgba(140,140,140,0.22) 0%, transparent 74%),
-      radial-gradient(ellipse 30% 18% at 55% 88%, rgba(150,150,150,0.24) 0%, transparent 74%);
-    filter: blur(30px);
-    animation: smokeRise 26s linear infinite;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.018' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.55 0 0 0 0 0.55 0 0 0 1.5 -0.45'/%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3Crect width='700' height='700' filter='url(%23s)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 700px 700px;
+    opacity: 0.42;
+    animation: smokeRise 42s linear infinite;
+    will-change: background-position;
   }
   .smoke-layer::after {
-    background:
-      radial-gradient(ellipse 24% 14% at 70% 8%, rgba(120,120,120,0.22) 0%, transparent 72%),
-      radial-gradient(ellipse 30% 18% at 30% 30%, rgba(140,140,140,0.20) 0%, transparent 74%),
-      radial-gradient(ellipse 26% 16% at 50% 55%, rgba(110,110,110,0.20) 0%, transparent 72%),
-      radial-gradient(ellipse 32% 18% at 12% 80%, rgba(130,130,130,0.20) 0%, transparent 74%);
-    animation-duration: 38s;
-    animation-delay: -12s;
-    filter: blur(38px);
+    background-size: 1100px 1100px;
+    opacity: 0.32;
+    animation-duration: 68s;
+    animation-delay: -20s;
+    animation-name: smokeRise2;
+    transform: scaleX(-1);
   }
   .panel::before {
     position: fixed;
+    inset: 0;
     z-index: -1;
-    opacity: 0.85;
-    animation-duration: 30s;
+    opacity: 0.45;
+    animation-duration: 50s;
   }
   @keyframes smokeRise {
-    0% { transform: translateY(0) scale(1); }
-    50% { transform: translateY(-28%) scale(1.08); }
-    100% { transform: translateY(-56%) scale(1); }
+    from { background-position: 0 0; }
+    to { background-position: 0 -700px; }
+  }
+  @keyframes smokeRise2 {
+    from { background-position: 0 0; }
+    to { background-position: 0 -1100px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .smoke-layer::before, .smoke-layer::after, .panel::before { animation: none; transform: translateY(-30%); }
+    .smoke-layer::before, .smoke-layer::after, .panel::before { animation: none; }
   }
 </style>
 </head>
