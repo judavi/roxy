@@ -149,7 +149,7 @@
   .home-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(0,0,0,0.92);
+    background: rgba(0,0,0,0.82);
     backdrop-filter: blur(20px);
   }
 
@@ -333,7 +333,7 @@
 
   /* GIGS PANEL */
   .panel-gigs {
-    background: rgba(0,0,0,0.92);
+    background: rgba(0,0,0,0.82);
     backdrop-filter: blur(20px);
   }
 
@@ -529,7 +529,7 @@
   }
 
   /* PHOTOS PANEL */
-  .panel-photos { background: rgba(0,0,0,0.92); backdrop-filter: blur(20px); }
+  .panel-photos { background: rgba(0,0,0,0.82); backdrop-filter: blur(20px); }
 
   .photo-grid {
     display: grid;
@@ -592,7 +592,7 @@
   .photo-cell:hover::after { opacity: 1; }
 
   /* ABOUT PANEL */
-  .panel-about { background: rgba(0,0,0,0.92); backdrop-filter: blur(20px); }
+  .panel-about { background: rgba(0,0,0,0.82); backdrop-filter: blur(20px); }
 
   .about-layout {
     display: grid;
@@ -923,7 +923,7 @@
   .panel-gigs,
   .panel-photos,
   .panel-about {
-    background-color: rgba(0,0,0,0.92);
+    background-color: rgba(0,0,0,0.82);
     background-image:
       repeating-linear-gradient(105deg, rgba(175,21,232,0.06) 0 2px, transparent 2px 9px),
       radial-gradient(circle at 12% 8%, rgba(175,21,232,0.16), transparent 42%),
@@ -1081,16 +1081,16 @@
     position: absolute;
     inset: -30%;
     background:
-      radial-gradient(ellipse 45% 35% at 25% 60%, rgba(175,21,232,0.16) 0%, rgba(175,21,232,0.06) 40%, transparent 70%),
-      radial-gradient(ellipse 40% 30% at 75% 30%, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.03) 45%, transparent 72%),
-      radial-gradient(ellipse 50% 40% at 60% 85%, rgba(175,21,232,0.10) 0%, transparent 70%);
-    filter: blur(18px);
+      radial-gradient(ellipse 45% 35% at 25% 60%, rgba(175,21,232,0.5) 0%, rgba(175,21,232,0.22) 40%, transparent 72%),
+      radial-gradient(ellipse 40% 30% at 75% 30%, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.09) 45%, transparent 74%),
+      radial-gradient(ellipse 50% 40% at 60% 85%, rgba(175,21,232,0.3) 0%, transparent 72%);
+    filter: blur(26px);
     animation: smokeDrift 26s ease-in-out infinite alternate;
   }
   .smoke-layer::after {
     background:
-      radial-gradient(ellipse 38% 30% at 70% 70%, rgba(175,21,232,0.12) 0%, transparent 68%),
-      radial-gradient(ellipse 45% 35% at 15% 25%, rgba(255,255,255,0.06) 0%, transparent 70%);
+      radial-gradient(ellipse 38% 30% at 70% 70%, rgba(175,21,232,0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 45% 35% at 15% 25%, rgba(255,255,255,0.16) 0%, transparent 72%);
     animation: smokeDrift2 34s ease-in-out infinite alternate;
   }
   .panel::before {
