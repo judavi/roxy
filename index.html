@@ -61,7 +61,7 @@
     content: '';
     position: fixed;
     inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.035 0.002' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.62 0 0 0 0 0.62 0 0 0 0 0.62 0 0 0 0.62 -0.18'/%3E%3C/filter%3E%3Crect width='700' height='700' filter='url(%23s)'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
     pointer-events: none;
     z-index: 1000;
     opacity: 0.4;
@@ -149,7 +149,7 @@
   .home-backdrop {
     position: absolute;
     inset: 0;
-    background: rgba(0,0,0,0.82);
+    background: rgba(0,0,0,0.92);
     backdrop-filter: blur(20px);
   }
 
@@ -333,7 +333,7 @@
 
   /* GIGS PANEL */
   .panel-gigs {
-    background: rgba(0,0,0,0.82);
+    background: rgba(0,0,0,0.92);
     backdrop-filter: blur(20px);
   }
 
@@ -529,7 +529,7 @@
   }
 
   /* PHOTOS PANEL */
-  .panel-photos { background: rgba(0,0,0,0.82); backdrop-filter: blur(20px); }
+  .panel-photos { background: rgba(0,0,0,0.92); backdrop-filter: blur(20px); }
 
   .photo-grid {
     display: grid;
@@ -592,7 +592,7 @@
   .photo-cell:hover::after { opacity: 1; }
 
   /* ABOUT PANEL */
-  .panel-about { background: rgba(0,0,0,0.82); backdrop-filter: blur(20px); }
+  .panel-about { background: rgba(0,0,0,0.92); backdrop-filter: blur(20px); }
 
   .about-layout {
     display: grid;
@@ -923,7 +923,7 @@
   .panel-gigs,
   .panel-photos,
   .panel-about {
-    background-color: rgba(0,0,0,0.82);
+    background-color: rgba(0,0,0,0.92);
     background-image:
       radial-gradient(circle at 12% 8%, rgba(175,21,232,0.16), transparent 42%),
       radial-gradient(circle at 88% 78%, rgba(120,0,180,0.14), transparent 45%);
@@ -1064,59 +1064,10 @@
 
     .social-dock { display: none; }
   }
-
-  /* SMOKE EFFECT — dark grey smoke rising up the screen */
-  .smoke-layer {
-    position: fixed;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    overflow: hidden;
-  }
-  .smoke-layer::before,
-  .smoke-layer::after,
-  .panel::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.018' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.55 0 0 0 0 0.55 0 0 0 0 0.55 0 0 0 1.5 -0.45'/%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3Crect width='700' height='700' filter='url(%23s)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 700px 700px;
-    opacity: 0.42;
-    animation: smokeRise 42s linear infinite;
-    will-change: background-position;
-  }
-  .smoke-layer::after {
-    background-size: 1100px 1100px;
-    opacity: 0.32;
-    animation-duration: 68s;
-    animation-delay: -20s;
-    animation-name: smokeRise2;
-    transform: scaleX(-1);
-  }
-  .panel::before {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    opacity: 0.45;
-    animation-duration: 50s;
-  }
-  @keyframes smokeRise {
-    from { background-position: 0 0; }
-    to { background-position: 0 -700px; }
-  }
-  @keyframes smokeRise2 {
-    from { background-position: 0 0; }
-    to { background-position: 0 -1100px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .smoke-layer::before, .smoke-layer::after, .panel::before { animation: none; }
-  }
 </style>
 </head>
 <body>
 
-<div class="smoke-layer"></div>
 <div class="cursor" id="cursor"></div>
 <div class="cursor-dot" id="cursorDot"></div>
 <div class="scanlines"></div>
